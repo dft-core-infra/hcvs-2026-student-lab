@@ -1,0 +1,7 @@
+fridge_id,location,temperature_c,recorded_at
+F-01,Kigali central store,4.5,2026-12-01T07:15:00
+F-02,Kigali central store,9.3,2026-12-01T07:15:00
+F-03,Goma health post,2.1,2026-12-01T07:15:00
+F-04,Goma health post,1.4,2026-12-01T07:15:00
+F-05,Bukavu clinic,6.8,2026-12-01T07:15:00
+F-06,Bukavu clinic,7.9,2026-12-01T07:15:00

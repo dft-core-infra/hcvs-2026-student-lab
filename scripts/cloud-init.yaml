@@ -1,0 +1,122 @@
+#cloud-config
+# cloud-init for the lab VM — installs the fridge checker at first boot.
+#
+# The script is embedded inline below: the VM needs no internet access to
+# get it. The VM also has no internet by design — it reaches the storage
+# account through the Storage service endpoint on its subnet.
+#
+# After you upload fridges.csv to your container (see lab/README.md),
+# connect through Azure Bastion and run:
+#   fetch-fridges.sh <storage-account> <container>   # downloads your CSV
+#   check-fridges.sh                                 # flags out-of-range fridges
+
+write_files:
+  - path: /usr/local/bin/check-fridges.sh
+    permissions: "0755"
+    owner: root
+    content: |
+      #!/usr/bin/env bash
+      #
+      # check-fridges.sh — HCVS 2026 Cloud Lab
+      #
+      # Reads a fridge temperature CSV and flags any fridge outside the safe
+      # range (2 °C – 8 °C).
+      #
+      # Usage:
+      #   check-fridges.sh [path/to/fridges.csv]   (default: fridges.csv)
+      #
+      # Exit codes:
+      #   0 = all fridges in range
+      #   2 = one or more fridges out of range
+      #   1 = usage / file error
+
+      set -euo pipefail
+
+      CSV_FILE="${1:-fridges.csv}"
+      MIN_TEMP=2
+      MAX_TEMP=8
+
+      if [[ ! -f "$CSV_FILE" ]]; then
+        echo "ERROR: file not found: $CSV_FILE" >&2
+        echo "Usage: $0 [path/to/fridges.csv]" >&2
+        exit 1
+      fi
+
+      echo "Checking fridge temperatures — safe range: ${MIN_TEMP} to ${MAX_TEMP} °C"
+      echo "Source: $CSV_FILE"
+      echo "----------------------------------------"
+
+      alerts=0
+
+      # Columns: fridge_id, location, temperature_c, recorded_at
+      while IFS=, read -r fridge_id location temp _recorded_at; do
+        # Skip header row and empty lines
+        if [[ "$fridge_id" == "fridge_id" || -z "$fridge_id" ]]; then
+          continue
+        fi
+
+        status=$(awk -v t="$temp" -v min="$MIN_TEMP" -v max="$MAX_TEMP" \
+          'BEGIN { print (t+0 < min || t+0 > max) ? "ALERT" : "OK" }')
+
+        if [[ "$status" == "ALERT" ]]; then
+          echo "ALERT: ${fridge_id} (${location}) is at ${temp} °C — OUT OF RANGE"
+          alerts=$((alerts + 1))
+        else
+          echo "OK:    ${fridge_id} (${location}) is at ${temp} °C"
+        fi
+      done < "$CSV_FILE"
+
+      echo "----------------------------------------"
+      echo "Done: ${alerts} fridge(s) out of range."
+
+      if (( alerts > 0 )); then
+        exit 2
+      fi
+
+  - path: /usr/local/bin/fetch-fridges.sh
+    permissions: "0755"
+    owner: root
+    content: |
+      #!/usr/bin/env bash
+      #
+      # fetch-fridges.sh — downloads your fridges.csv from the lab storage
+      # account using this VM's managed identity (no keys, no passwords,
+      # no Azure CLI needed — plain curl + the instance metadata service).
+      #
+      # Usage:
+      #   fetch-fridges.sh <storage-account-name> <container-name>
+      # Example (from your terraform outputs):
+      #   fetch-fridges.sh saucefdevzus2lab fridge-data-p01
+
+      set -euo pipefail
+
+      if [[ $# -ne 2 ]]; then
+        echo "Usage: $0 <storage-account-name> <container-name>" >&2
+        exit 1
+      fi
+
+      ACCOUNT="$1"
+      CONTAINER="$2"
+
+      # 1. Ask the instance metadata service for a token for this VM's identity.
+      TOKEN=$(curl -sH "Metadata:true" \
+        "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://storage.azure.com/" \
+        | grep -o '"access_token":"[^"]*' | cut -d'"' -f4)
+
+      if [[ -z "$TOKEN" ]]; then
+        echo "ERROR: could not get a token from the instance metadata service." >&2
+        exit 1
+      fi
+
+      # 2. Download the blob with that token.
+      curl -sf \
+        -H "Authorization: Bearer $TOKEN" \
+        -H "x-ms-version: 2021-08-06" \
+        -H "x-ms-blob-type: BlockBlob" \
+        "https://${ACCOUNT}.blob.core.windows.net/${CONTAINER}/fridges.csv" \
+        -o fridges.csv
+
+      echo "Downloaded fridges.csv — now run: check-fridges.sh"
+
+runcmd:
+  - echo "check-fridges.sh installed. Upload fridges.csv to your container, then fetch-fridges.sh + check-fridges.sh." > /home/azureuser/README-lab.txt

@@ -1,0 +1,8 @@
+# Copy to lab.tfvars and fill in your own values.
+# Never commit lab.tfvars if it contains anything personal.
+
+participant_id = "p01" # ← your participant number (ask your facilitator)
+
+# Paste (or file()) the PUBLIC key that matches the private key you keep.
+# Generate one with: ssh-keygen -t ed25519
+admin_ssh_public_key = "ssh-ed25519 AAAA...you...here"
