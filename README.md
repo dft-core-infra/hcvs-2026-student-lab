@@ -3,6 +3,10 @@
 Welcome! In this lab you will deploy your **first Virtual Machine and a storage
 container in Azure using Terraform**.
 
+> 📖 **Need the theory or architecture diagram?** Read the
+> **[Lab Website](https://lemon-wave-0a916600f.8.azurestaticapps.net)** first —
+> this repo stays focused on the hands-on steps.
+
 ## The scenario
 
 A UNICEF country office stores vaccines in fridges that must stay between
@@ -25,8 +29,8 @@ flowchart LR
 
 - [ ] You received your Azure sign-in details (email + temporary password)
 - [ ] You know your participant number (e.g. `p01`) — it appears in your resource names
-- [ ] You have an SSH key pair — generate one with `ssh-keygen -t ed25519` if needed (Terraform asks for the public key)
-- [ ] Git and Terraform are installed on your machine
+- [ ] You have an SSH key pair — generate one with `ssh-keygen -t ed25519` if needed (Terraform asks for the **public** key)
+- [ ] **Git**, **Terraform**, and **Azure CLI (`az`)** are installed on your machine
 
 ## Steps
 
@@ -38,18 +42,26 @@ cd hcvs-2026-student-lab
 git checkout -b lab/<your-participant-id>
 ```
 
-TODO: expand with screenshots for beginners.
-
 ### 2. Deploy with Terraform
 
-First tell Terraform who you are — create a file `terraform/lab.tfvars`:
+First sign in to Azure:
 
-```hcl
-participant_id        = "p01"   # ← your participant number
-admin_ssh_public_key  = file("~/.ssh/id_ed25519.pub")
+```bash
+az login
 ```
 
-Then deploy:
+Then tell Terraform who you are — copy `terraform/lab.tfvars.example` to
+`terraform/lab.tfvars` and fill in your values. Print your public key with
+`cat ~/.ssh/id_ed25519.pub` and paste the whole line into `admin_ssh_public_key`
+(`.tfvars` files do not support `file()`):
+
+```hcl
+subscription_id      = "eb201104-508f-440f-8c8c-2b1932127434"
+participant_id       = "p01"   # ← your participant number
+admin_ssh_public_key = "ssh-ed25519 AAAA...paste-your-public-key-here"
+```
+
+Now deploy:
 
 ```bash
 cd terraform
@@ -61,20 +73,19 @@ terraform apply -var-file=lab.tfvars
 Terraform creates your container, your network interface and your VM in the
 shared lab resource group the organisers prepared. When it finishes, note the
 outputs — you need the **container name** and **storage account name** in
-step 4.
+steps 3 and 4.
 
 > What each command does: `init` downloads the Azure provider plugin ·
 > `plan` shows what will be created (nothing yet) · `apply` creates it.
 
 ### 3. Upload your temperature file
 
-From your own machine (you are signed in with your lab account):
+From your own machine (replace `fridge-data-p01` with your container name):
 
 ```bash
-az login
 az storage blob upload \
   --account-name saucefdevzus2lab \
-  --container-name fridge-data-p01 \   # ← your container, from the outputs
+  --container-name fridge-data-p01 \
   --name fridges.csv \
   --file ../data/fridges.csv \
   --auth-mode login \
@@ -83,16 +94,30 @@ az storage blob upload \
 
 ### 4. Connect to the VM and run the fridge check
 
-In the Azure Portal: **Resource groups → RG-UCEFDEV-ZUS2-HCVS-LAB → your VM →
-Connect → Bastion → connect with your SSH key**. Then on the VM:
+1. Open the [Azure Portal](https://portal.azure.com), go to **Resource groups →
+   `RG-UCEFDEV-ZUS2-HCVS-LAB`**, and click your VM (`vm-ucefdev-zus2-pXX`):
 
-```bash
-fetch-fridges.sh saucefdevzus2lab fridge-data-p01   # downloads your CSV
-check-fridges.sh                                    # flags fridges outside 2–8 °C
-```
+   ![Azure Portal: finding your VM in RG-UCEFDEV-ZUS2-HCVS-LAB](images/portal-resource-group.svg)
 
-The sample data has 2 fridges out of range — the script prints `ALERT` lines
-for them and finishes with `Done: 2 fridge(s) out of range.`
+2. In the left menu click **Connect → Bastion**, choose
+   **SSH Private Key from Local File**, enter username `azureuser`, select your
+   **private** key (`~/.ssh/id_ed25519`, not `.pub`), and click **Connect**:
+
+   ![Azure Portal: connecting to your VM with Azure Bastion](images/portal-bastion-ssh.svg)
+
+3. In the browser terminal that opens, download your CSV and run the checker
+   (replace `fridge-data-p01` with your container name):
+
+   ```bash
+   fetch-fridges.sh saucefdevzus2lab fridge-data-p01   # downloads your CSV
+   check-fridges.sh                                    # flags fridges outside 2–8 °C
+   ```
+
+   The sample data has 2 fridges out of range — you should see `ALERT` lines
+   for `F-02` (9.3 °C) and `F-04` (1.4 °C), ending with
+   `Done: 2 fridge(s) out of range.`:
+
+   ![Terminal output from fetch-fridges.sh and check-fridges.sh](images/vm-script-output.svg)
 
 ### 5. Clean up (important!)
 
@@ -105,5 +130,6 @@ VMs running costs money and clutters everyone's view.
 
 ## Troubleshooting
 
-Something not working? Ask your facilitator — they have the troubleshooting
-page open.
+Something not working? Check the
+**[Troubleshooting page](https://lemon-wave-0a916600f.8.azurestaticapps.net/troubleshooting/)**
+or ask your facilitator.

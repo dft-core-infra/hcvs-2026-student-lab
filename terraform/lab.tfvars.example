@@ -1,8 +1,13 @@
 # Copy to lab.tfvars and fill in your own values.
 # Never commit lab.tfvars if it contains anything personal.
 
-participant_id = "p01" # ← your participant number (ask your facilitator)
+# Azure subscription for the lab (same for all participants — default already matches).
+subscription_id = "eb201104-508f-440f-8c8c-2b1932127434"
 
-# Paste (or file()) the PUBLIC key that matches the private key you keep.
+# Your participant number (ask your facilitator).
+participant_id = "p01"
+
+# Paste the PUBLIC key text directly (Terraform .tfvars files cannot call file()).
 # Generate one with: ssh-keygen -t ed25519
-admin_ssh_public_key = "ssh-ed25519 AAAA...you...here"
+# Print it with:     cat ~/.ssh/id_ed25519.pub
+admin_ssh_public_key = "ssh-ed25519 AAAA...paste-your-public-key-here"

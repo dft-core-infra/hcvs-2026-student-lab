@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Consolas, Menlo, Monaco, monospace">
+  <!-- Terminal window -->
+  <rect width="820" height="340" rx="10" fill="#1e1e1e" stroke="#3c3c3c" stroke-width="1.5"/>
+  <!-- Title bar -->
+  <rect width="820" height="34" rx="10" fill="#2d2d2d"/>
+  <rect y="24" width="820" height="10" fill="#2d2d2d"/>
+  <circle cx="20" cy="17" r="5.5" fill="#ff5f56"/>
+  <circle cx="38" cy="17" r="5.5" fill="#ffbd2e"/>
+  <circle cx="56" cy="17" r="5.5" fill="#27c93f"/>
+  <text x="410" y="21" text-anchor="middle" fill="#b0b0b0" font-size="12" font-family="Segoe UI, sans-serif">Azure Bastion SSH — azureuser@vm-ucefdev-zus2-p01</text>
+
+  <!-- Command 1 -->
+  <text x="20" y="64" fill="#4ec9b0" font-size="13">azureuser@vm-ucefdev-zus2-p01:~$</text>
+  <text x="292" y="64" fill="#ffffff" font-size="13">fetch-fridges.sh saucefdevzus2lab fridge-data-p01</text>
+  <text x="20" y="86" fill="#9cdcfe" font-size="13">Downloaded fridges.csv — now run: check-fridges.sh</text>
+
+  <!-- Command 2 -->
+  <text x="20" y="118" fill="#4ec9b0" font-size="13">azureuser@vm-ucefdev-zus2-p01:~$</text>
+  <text x="292" y="118" fill="#ffffff" font-size="13">check-fridges.sh</text>
+
+  <!-- Script output -->
+  <text x="20" y="142" fill="#d4d4d4" font-size="13">Checking fridge temperatures — safe range: 2 to 8 °C</text>
+  <text x="20" y="162" fill="#d4d4d4" font-size="13">Source: fridges.csv</text>
+  <text x="20" y="182" fill="#808080" font-size="13">----------------------------------------</text>
+  <text x="20" y="202" fill="#6a9955" font-size="13">OK:    F-01 (Kigali central store) is at 4.5 °C</text>
+  <text x="20" y="222" fill="#f48771" font-size="13" font-weight="700">ALERT: F-02 (Kigali central store) is at 9.3 °C — OUT OF RANGE</text>
+  <text x="20" y="242" fill="#6a9955" font-size="13">OK:    F-03 (Goma health post) is at 2.1 °C</text>
+  <text x="20" y="262" fill="#f48771" font-size="13" font-weight="700">ALERT: F-04 (Goma health post) is at 1.4 °C — OUT OF RANGE</text>
+  <text x="20" y="282" fill="#6a9955" font-size="13">OK:    F-05 (Bukavu clinic) is at 6.8 °C</text>
+  <text x="20" y="302" fill="#808080" font-size="13">----------------------------------------</text>
+  <text x="20" y="322" fill="#dcdcaa" font-size="13" font-weight="700">Done: 2 fridge(s) out of range.</text>
+</svg>
