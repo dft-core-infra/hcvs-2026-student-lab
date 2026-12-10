@@ -72,8 +72,8 @@ terraform apply -var-file=lab.tfvars
 
 Terraform creates your container, your network interface and your VM in the
 shared lab resource group the organisers prepared. When it finishes, note the
-outputs — you need the **container name** and **storage account name** in
-steps 3 and 4.
+outputs (or re-print them anytime with `terraform output`) — you need the
+**container name** and **storage account name** in steps 3 and 4.
 
 > What each command does: `init` downloads the Azure provider plugin ·
 > `plan` shows what will be created (nothing yet) · `apply` creates it.
