@@ -1,10 +1,18 @@
+<p align="center">
+  <img src="assets/teamone/logo.png" alt="Technology Core Infrastructure logo" width="190">
+</p>
+
 # HCVS 2026 Cloud Lab — Student Guide
+
+<p align="center">
+  <img src="assets/teamone/CORY Hello!.png" alt="Cory welcomes you to the HCVS 2026 Cloud Lab" width="180">
+</p>
 
 Welcome! In this lab you will deploy your **first Virtual Machine and a storage
 container in Azure using Terraform**.
 
 > 📖 **Need the theory or architecture diagram?** Read the
-> **[Lab Website](https://lemon-wave-0a916600f.8.azurestaticapps.net)** first —
+> **[Lab Website](https://hcvs2026.ucefdev.org)** first —
 > this repo stays focused on the hands-on steps.
 
 ## The scenario
@@ -26,6 +34,8 @@ flowchart LR
 - A **Linux VM** in your own network subnet, reached through Azure Bastion
 
 ## Before you start
+
+<img src="assets/teamone/CORY Laptop 3.png" alt="Cory working on a laptop" width="190" align="right">
 
 - [ ] You received your Azure sign-in details (email + temporary password)
 - [ ] You know your participant number (e.g. `p01`) — it appears in your resource names
