@@ -1,19 +1,26 @@
-<p align="center">
-  <img src="assets/teamone/logo.png" alt="Technology Core Infrastructure logo" width="190">
-</p>
+<div align="center">
+  <img src="assets/teamone/logo.png" alt="Technology Core Infrastructure logo" width="170">
 
-# HCVS 2026 Cloud Lab — Student Guide
+  <h1>HCVS 2026 Cloud Lab — Student Guide</h1>
 
-<p align="center">
-  <img src="assets/teamone/CORY Hello!.png" alt="Cory welcomes you to the HCVS 2026 Cloud Lab" width="180">
-</p>
+  <p>
+    <a href="https://hcvs2026.ucefdev.org"><img src="https://img.shields.io/badge/Lab%20Website-hcvs2026.ucefdev.org-0EA5E9?style=for-the-badge" alt="Lab Website"></a>
+    <a href="https://hcvs2026.ucefdev.org/walkthrough/"><img src="https://img.shields.io/badge/Step--by--Step-Walkthrough-10B981?style=for-the-badge" alt="Walkthrough"></a>
+    <a href="https://hcvs2026.ucefdev.org/troubleshooting/"><img src="https://img.shields.io/badge/Stuck%3F-Troubleshooting-F59E0B?style=for-the-badge" alt="Troubleshooting"></a>
+  </p>
+</div>
 
-Welcome! In this lab you will deploy your **first Virtual Machine and a storage
-container in Azure using Terraform**.
-
-> 📖 **Need the theory or architecture diagram?** Read the
-> **[Lab Website](https://hcvs2026.ucefdev.org)** first —
-> this repo stays focused on the hands-on steps.
+<table>
+  <tr>
+    <td width="150" align="center">
+      <img src="assets/teamone/cory-hello.png" alt="Cory welcomes you to the HCVS 2026 Cloud Lab" width="135">
+    </td>
+    <td>
+      <strong>Welcome!</strong> In this lab you will deploy your <strong>first Virtual Machine and a storage container in Azure using Terraform</strong> — no portal-clicking marathon required.<br><br>
+      📖 <strong>Need the theory or architecture diagram?</strong> Read the <a href="https://hcvs2026.ucefdev.org"><strong>Lab Website</strong></a> first — this repo stays focused on the hands-on commands.
+    </td>
+  </tr>
+</table>
 
 ## The scenario
 
@@ -35,7 +42,16 @@ flowchart LR
 
 ## Before you start
 
-<img src="assets/teamone/CORY Laptop 3.png" alt="Cory working on a laptop" width="190" align="right">
+<table>
+  <tr>
+    <td width="130" align="center">
+      <img src="assets/teamone/cory-laptop.png" alt="Cory working on a laptop" width="110">
+    </td>
+    <td>
+      <strong>Quick pre-flight:</strong> three tools, one SSH key, zero licensing fees. If anything acts up during the lab, <code>terraform destroy</code> is the undo button production never gave you.
+    </td>
+  </tr>
+</table>
 
 - [ ] You received your Azure sign-in details (email + temporary password)
 - [ ] You know your participant number (e.g. `p01`) — it appears in your resource names
